@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Clapproof",
+  "version": "0.2.0",
+  "description": "Lets a local clapproof daemon record a browser tab (CDP screencast) and its click targets. Only attaches to the tab the CLI names.",
+  "permissions": [
+    "debugger",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  }
+}

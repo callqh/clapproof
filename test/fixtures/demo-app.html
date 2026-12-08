@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Demo PMS · 订单</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px -apple-system,"PingFang SC",sans-serif;background:#f2f3f5;color:#1d2129}
+header{background:#fff;border-bottom:1px solid #e5e6eb;padding:14px 28px;font-weight:600;display:flex;gap:24px;align-items:center}
+header span{color:#86909c;font-weight:400}
+main{padding:24px 28px;max-width:1280px}
+.bar{display:flex;gap:12px;margin-bottom:16px}
+input,select{font:inherit;padding:8px 12px;border:1px solid #c9cdd4;border-radius:8px;background:#fff}
+#q{width:320px}
+button{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid #c9cdd4;background:#fff;cursor:pointer}
+button.primary{background:#3370ff;border-color:#3370ff;color:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+th,td{padding:12px 14px;border-bottom:1px solid #f2f3f5;text-align:left}th{color:#86909c;font-weight:500;background:#fafbfc}
+.st{display:inline-block;padding:2px 10px;border-radius:999px;background:#e8f3ff;color:#3370ff;font-size:13px}
+.st.cancel{background:#ffece8;color:#f53f3f}
+dialog{border:none;border-radius:12px;padding:24px;width:420px;box-shadow:0 12px 40px #0003}
+dialog label{display:block;margin:12px 0 6px;color:#4e5969}dialog input{width:100%}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#00b42a;color:#fff;padding:10px 18px;border-radius:8px;opacity:0;transition:opacity .3s}
+.toast.show{opacity:1}
+</style>
+<header>Demo PMS <span>订单</span><span>房源</span><span>清洁</span></header>
+<main>
+<div class="bar"><input id="q" placeholder="搜索客人姓名或订单号"><button class="primary" id="new">新建订单</button></div>
+<table><thead><tr><th>订单号</th><th>客人</th><th>房源</th><th>入住</th><th>金额</th><th>状态</th><th></th></tr></thead>
+<tbody id="rows"></tbody></table>
+</main>
+<dialog id="dlg"><h3 style="margin:0">新建订单</h3>
+<label>客人姓名</label><input id="guest"><label>房源</label><select id="prop"><option>新宿公寓 301</option><option>涩谷 Loft</option></select>
+<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:20px"><button id="cancelDlg">取消</button><button class="primary" id="save">保存</button></div></dialog>
+<div class="toast" id="toast">订单已创建</div>
+<script>
+const data=[["A10293","田中 太郎","新宿公寓 301","12-20",48600],["A10294","Lee Min","涩谷 Loft","12-21",31200],["A10295","王 小明","新宿公寓 301","12-24",52800],["A10296","Sarah Chen","浅草町屋","12-26",27900]];
+const rows=document.getElementById('rows');
+function draw(){const q=document.getElementById('q').value.trim();rows.innerHTML='';for(const d of data){if(q&&!d.join(' ').includes(q))continue;const tr=document.createElement('tr');tr.innerHTML=`<td>${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td><td>${d[3]}</td><td>¥${d[4].toLocaleString()}</td><td><span class="st ${d[5]?'cancel':''}">${d[5]?'已取消':'已确认'}</span></td><td><button class="cancel-btn" data-id="${d[0]}">取消订单</button></td>`;rows.append(tr)}}
+draw();
+document.getElementById('q').oninput=draw;
+rows.onclick=e=>{const b=e.target.closest('.cancel-btn');if(!b)return;data.find(d=>d[0]===b.dataset.id)[5]=1;draw()};
+const dlg=document.getElementById('dlg');
+document.getElementById('new').onclick=()=>dlg.showModal();
+document.getElementById('cancelDlg').onclick=()=>dlg.close();
+document.getElementById('save').onclick=()=>{const g=document.getElementById('guest').value||'新客人';data.push(["A1029"+(data.length+3),g,document.getElementById('prop').value,"12-30",36000]);dlg.close();draw();const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)};
+</script></html>

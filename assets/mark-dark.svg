@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Clapproof">
+  <g>
+    <defs><clipPath id="m"><rect x="-8" y="-13" width="96.6" height="26" rx="8"/></clipPath></defs>
+    <line x1="24" y1="68" x2="50" y2="94" stroke="#22C55E" stroke-width="26" stroke-linecap="round"/>
+    <g transform="translate(50 94) rotate(-46.01)">
+      <rect x="-8" y="-13" width="96.6" height="26" rx="8" fill="#F4F5F7"/>
+      <g clip-path="url(#m)"><polygon points="22,-13 33,-13 25,13 14,13" fill="#151821"/><polygon points="45,-13 56,-13 48,13 37,13" fill="#151821"/><polygon points="68,-13 79,-13 71,13 60,13" fill="#151821"/></g>
+    </g>
+  </g>
+</svg>

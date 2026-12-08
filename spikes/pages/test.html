@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>Spike Test Page</title>
+<style>
+body{font:16px -apple-system,"PingFang SC";margin:0;padding:24px;background:#f6f7f9;color:#1d2129}
+#box{width:80px;height:80px;background:#3370ff;border-radius:12px;position:relative}
+#counter{font:600 28px ui-monospace,monospace;margin:12px 0}
+.card{background:#fff;border-radius:10px;padding:16px;margin:12px 0;box-shadow:0 1px 3px #0001}
+button{font-size:16px;padding:8px 16px;border-radius:8px;border:1px solid #c9cdd4;background:#fff;cursor:pointer}
+.status{display:inline-block;padding:2px 10px;border-radius:999px;background:#e8f3ff;color:#3370ff}
+.status.cancel{background:#ffece8;color:#f53f3f}
+</style>
+<div id="counter">frame 0</div>
+<div id="box"></div>
+<div class="card"><h3>订单 #A10293 · 东京新宿公寓 3 晚</h3>
+<p>入住 2026-12-20 · 退房 2026-12-23 · 金额 ¥48,600 · 状态 <span id="st" class="status">已确认</span></p>
+<button id="cancel">取消订单</button></div>
+<div class="card" style="height:1600px"><p>长内容区域，用于测试滚动。小号文字清晰度：The quick brown fox jumps over the lazy dog 0123456789。</p></div>
+<script>
+let f=0;const box=document.getElementById('box'),c=document.getElementById('counter');
+(function tick(t){f++;box.style.left=(Math.sin(t/500)*200+200)+'px';c.textContent='frame '+f+' · '+Math.round(t)+'ms';requestAnimationFrame(tick)})(0);
+document.getElementById('cancel').onclick=()=>{const s=document.getElementById('st');s.textContent='已取消';s.className='status cancel'};
+</script>

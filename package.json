@@ -1,0 +1,52 @@
+{
+  "name": "clapproof",
+  "version": "0.2.0",
+  "description": "Screen recording your AI agent controls: browser self-tests become a review report and a demo video.",
+  "keywords": [
+    "ai",
+    "agent",
+    "screen-recording",
+    "e2e",
+    "self-test",
+    "acceptance-criteria",
+    "demo",
+    "cdp",
+    "chrome-extension",
+    "mcp"
+  ],
+  "license": "MIT",
+  "author": "callqh",
+  "homepage": "https://github.com/callqh/clapproof#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/callqh/clapproof.git"
+  },
+  "bugs": {
+    "url": "https://github.com/callqh/clapproof/issues"
+  },
+  "type": "module",
+  "bin": {
+    "clapproof": "bin/clapproof.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "extension/",
+    "skills/",
+    "assets/",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "daemon": "node src/daemon.ts"
+  }
+}
